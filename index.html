@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dear Jolie by JoliPoli — Daily Haute Couture Beauty</title>
+  
+  <!-- Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ─── LUXURY DESIGN SYSTEM ─── */
+    :root {
+      --ink: #180D1B;
+      --berry: #5C1D33;
+      --berry-dark: #3B0F1F;
+      --rose: #A36B73;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --cream: #FAF7F2;
+      --pearl: #EAE3D9;
+      --white: #FFFFFF;
+      --text-muted: #8A7E88;
+      
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Montserrat', sans-serif;
+      --font-engrave: 'Great Vibes', cursive;
+      
+      --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── SCROLL REVEAL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: var(--transition-smooth);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* ─── NAVIGATION BAR ─── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition-smooth);
+    }
+    header.scrolled {
+      background: rgba(24, 13, 27, 0.92);
+      backdrop-filter: blur(15px);
+      padding: 0.8rem 3rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .logo span { font-size: 0.75rem; display: block; letter-spacing: 0.3em; color: var(--pearl); opacity: 0.8; }
+    
+    .nav-menu { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-menu a {
+      color: var(--pearl);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-menu a:hover { color: var(--gold); }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: linear-gradient(135deg, var(--gold), #B8860B);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: var(--transition-smooth);
+      border: 1px solid var(--gold-light);
+      cursor: pointer;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+      background: linear-gradient(135deg, #E5C158, var(--gold));
+    }
+
+    /* ─── HERO SECTION ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(24, 13, 27, 0.75), rgba(24, 13, 27, 0.85)), 
+                  url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+      text-align: center;
+      color: var(--white);
+      padding: 0 1.5rem;
+    }
+    .hero-content { max-width: 900px; z-index: 2; margin-top: 60px; }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.8rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(90deg, #FFF, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--pearl);
+      font-weight: 300;
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+    
+    .btn-outline {
+      padding: 0.8rem 2rem;
+      border: 1px solid var(--pearl);
+      color: var(--pearl);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 7rem 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .dark .section-title { color: var(--white); }
+
+    /* ─── BRAND HERITAGE & DNA ─── */
+    .heritage { background: var(--white); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .heritage-img { position: relative; }
+    .heritage-img img {
+      width: 100%;
+      height: 550px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+    .heritage-img::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: -20px;
+      bottom: -20px;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+    .heritage-text h3 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: var(--berry);
+    }
+    .heritage-text p {
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    
+    .dna-symbols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .symbol-card {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--cream);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .symbol-card i { font-size: 1.8rem; color: var(--gold); margin-bottom: 1rem; }
+    .symbol-card h4 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .symbol-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ─── PRODUCTS SHOWCASE ─── */
+    .products { background: var(--cream); }
+    .product-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.6rem 1.8rem;
+      background: transparent;
+      border: 1px solid rgba(24, 13, 27, 0.15);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--berry);
+      color: var(--gold-light);
+      border-color: var(--berry);
+    }
+
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(24, 13, 27, 0.06);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      border-color: var(--gold);
+    }
+    .product-thumb {
+      height: 340px;
+      overflow: hidden;
+      position: relative;
+      background: #FAF8F5;
+    }
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .product-card:hover .product-thumb img { transform: scale(1.06); }
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--berry);
+      color: var(--gold-light);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      padding: 0.4rem 0.8rem;
+      text-transform: uppercase;
+    }
+    .product-details { padding: 2rem 1.5rem; text-align: center; }
+    .product-details h4 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.4rem; }
+    .product-details .subtitle { font-size: 0.75rem; color: var(--rose); margin-bottom: 1rem; font-weight: 500; }
+    .product-details p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .product-price { font-family: var(--font-display); font-size: 1.3rem; color: var(--gold); font-weight: 600; }
+
+    /* ─── LIVE LASER ENGRAVING TOOL ─── */
+    .engraving-section { background: var(--ink); color: var(--white); position: relative; }
+    .engraving-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 3rem;
+      border-radius: 4px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .engraving-preview {
+      position: relative;
+      height: 380px;
+      background: radial-gradient(circle, #3D1826 0%, #180D1B 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .mockup-box {
+      width: 260px;
+      height: 260px;
+      background: linear-gradient(135deg, #FAF7F2 0%, #EAE3D9 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    .mockup-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--berry);
+      margin-bottom: 1.5rem;
+    }
+    .engraved-text-display {
+      font-family: var(--font-engrave);
+      font-size: 2.2rem;
+      color: var(--gold);
+      text-shadow: 0 0 2px rgba(184, 134, 11, 0.5);
+      word-break: break-word;
+      line-height: 1.2;
+      min-height: 50px;
+    }
+    .engraving-controls h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .engraving-controls p { font-size: 0.88rem; color: var(--pearl); opacity: 0.8; line-height: 1.8; margin-bottom: 2rem; }
+    
+    .input-group { margin-bottom: 1.5rem; }
+    .input-group label { display: block; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .input-group input {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      border-radius: 2px;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+    .input-group input:focus { border-color: var(--gold); background: rgba(255,255,255,0.12); }
+
+    /* ─── GIFTING ENGINE (GENTLEMAN & COLLECTOR) ─── */
+    .gifting-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .gift-card {
+      background: var(--white);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+    .gift-card.featured {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF4EB 100%);
+      border: 2px solid var(--gold);
+      transform: scale(1.04);
+    }
+    .gift-card h4 { font-family: var(--font-display); font-size: 1.8rem; color: var(--berry); margin-bottom: 0.5rem; }
+    .gift-card .price { font-family: var(--font-display); font-size: 2rem; color: var(--gold); margin-bottom: 1.5rem; font-weight: 600; }
+    .gift-card ul { list-style: none; text-align: left; margin-bottom: 2rem; }
+    .gift-card ul li { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+    .gift-card ul li i { color: var(--gold); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #100812;
+      color: var(--pearl);
+      padding: 5rem 2rem 2rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      text-align: center;
+    }
+    .footer-logo { font-family: var(--font-display); font-size: 2rem; color: var(--gold); letter-spacing: 0.2em; margin-bottom: 1rem; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; list-style: none; margin: 2rem 0; }
+    .footer-links a { color: var(--pearl); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    .copyright { font-size: 0.75rem; color: rgba(234, 227, 217, 0.4); margin-top: 3rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 992px) {
+      .grid-2, .engraving-box { grid-template-columns: 1fr; }
+      .product-grid, .gifting-grid { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
+      .heritage-img::after { display: none; }
+      .gift-card.featured { transform: none; }
+      header { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header id="header">
+    <a href="#" class="logo">
+      Dear Jolie
+      <span>by JoliPoli</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#heritage">Di sản Couture</a></li>
+      <li><a href="#products">Bộ sưu tập</a></li>
+      <li><a href="#engraving">Khắc Laser</a></li>
+      <li><a href="#gifting">Gift Sets</a></li>
+    </ul>
+    <a href="#gifting" class="btn-gold">Sở hữu ngay</a>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Haute Couture Ritual Makeup</p>
+      <h1 class="reveal reveal-delay-1">Daily Haute Couture Beauty<br>cho <em>bàn phấn mỗi sáng</em></h1>
+      <p class="hero-sub reveal reveal-delay-2">Dòng mỹ phẩm trang điểm cao cấp kết hợp di sản 16 năm Haute Couture từ JoliPoli cùng công nghệ khoá nền kiềm dầu Magfixing™ 0.06μm Hàn Quốc.</p>
+      <div class="hero-btns reveal reveal-delay-3">
+        <a href="#products" class="btn-gold">Khám phá Bộ Sưu Tập</a>
+        <a href="#engraving" class="btn-outline">Thử Khắc Tên Laser</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND HERITAGE & DNA SECTION -->
+  <section class="heritage" id="heritage">
+    <div class="container">
+      <div class="grid-2">
+        <div class="heritage-text reveal">
+          <p class="section-eyebrow">Di sản & Cảm hứng</p>
+          <h3>Từ tuyệt tác Haute Couture đến nghi thức trang điểm mỗi ngày</h3>
+          <p>Sáng lập bởi NTK Phạm Đăng Anh Thư - thương hiệu JoliPoli Couture đã ghi dấu ấn hơn 16 năm trên các sàn diễn toàn cầu. Dear Jolie sinh ra để chắt lọc sự xa hoa ấy vào từng hộp phấn, thỏi son trên bàn phấn của bạn.</p>
+          <p>Mỗi sản phẩm không chỉ là một công cụ làm đẹp, mà là một **món quà độc bản** dành riêng cho người phụ nữ biết trân quý bản thân.</p>
+        </div>
+        <div class="heritage-img reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop" alt="Dear Jolie Luxury Cosmetic">
+        </div>
+      </div>
+
+      <!-- 3 Mẫu Ký Họa Thiết Kế Độc Quyền -->
+      <div class="dna-symbols reveal" style="margin-top: 5rem;">
+        <div class="symbol-card">
+          <i class="fa-solid fa-gem"></i>
+          <h4>Scallop Shell</h4>
+          <p>Đường cong vỏ sò đại dương - Biểu tượng quyến rũ cổ điển của nữ thần Venus.</p>
+        </div>
+        <div class="symbol-card">
+          <i class="fa-solid fa-heart"></i>
+          <h4>Gothic Heart</h4>
+          <p>Trái tim Gothic thuôn dài kiêu kỳ - Dấu ấn tình yêu quý tộc Châu Âu trung cổ.</p>
+        </div>
+        <div class="symbol-card">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <h4>Mother of Pearl</h4>
+          <p>Ánh xà cừ ngọc trai êm dịu - Tỏa sáng thuần khiết dưới ánh nến hoàng gia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SHOWCASE -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">The Founding Collection</p>
+        <h2 class="section-title">Aristocratic Afternoon Tea</h2>
+      </div>
+
+      <div class="product-tabs reveal">
+        <button class="tab-btn active">Tất cả sản phẩm</button>
+        <button class="tab-btn">Trang điểm nền</button>
+        <button class="tab-btn">Son & Môi</button>
+      </div>
+
+      <div class="product-grid">
+        <!-- SKU 1: Cushion Magfixing -->
+        <div class="product-card reveal">
+          <div class="product-thumb">
+            <span class="product-badge">Hero Product</span>
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=800&auto=format&fit=crop" alt="Cushion Magfixing">
+          </div>
+          <div class="product-details">
+            <h4>Cushion Magfixing™</h4>
+            <div class="subtitle">Phấn nước kiềm dầu ngọc trai</div>
+            <p>Công nghệ hạt phấn 0.06μm khoá nền 12h, chống trôi vượt trội trong khí hậu nhiệt đới.</p>
+            <div class="product-price">850.000 ₫</div>
+          </div>
+        </div>
+
+        <!-- SKU 2: Phấn phủ 0.06μm -->
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-thumb">
+            <span class="product-badge">Best Seller</span>
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop" alt="Phấn phủ nén">
+          </div>
+          <div class="product-details">
+            <h4>Phấn Phủ Nén Lụa</h4>
+            <div class="subtitle">Ultra-Fine Pressed Powder</div>
+            <p>Hạt phấn siêu mịn mượt như nhung, làm mờ lỗ chân lông và hút dầu thừa tức thì.</p>
+            <div class="product-price">550.000 ₫</div>
+          </div>
+        </div>
+
+        <!-- SKU 3: Son Matte Velvet -->
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-thumb">
+            <span class="product-badge">New Launch</span>
+            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=800&auto=format&fit=crop" alt="Son Matte Velvet">
+          </div>
+          <div class="product-details">
+            <h4>Son Thỏi Velvet Matte</h4>
+            <div class="subtitle">Haute Couture Lipstick</div>
+            <p>Chất son mịn mượt chuẩn sắc, thiết kế vỏ chạm khắc hoa văn hoàng gia cổ điển.</p>
+            <div class="product-price">650.000 ₫</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE LASER ENGRAVING TOOL (CÁ NHÂN HÓA) -->
+  <section class="engraving-section" id="engraving">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow" style="color: var(--gold);">Bespoke Personalization</p>
+        <h2 class="section-title">Khắc Laser Tên Cá Nhân Hóa</h2>
+      </div>
+
+      <div class="engraving-box reveal">
+        <div class="engraving-controls">
+          <h3>Tạo Món Quà Độc Bản</h3>
+          <p>Nhập tên hoặc thông điệp ngắn của bạn để xem trước chữ khắc Laser ánh kim trực tiếp lên hộp quà Dear Jolie.</p>
+          
+          <div class="input-group">
+            <label for="engraveInput">Tên hoặc thông điệp của bạn:</label>
+            <input type="text" id="engraveInput" placeholder="Ví dụ: Dear Linh, Dear Jolie..." maxlength="20">
+          </div>
+
+          <a href="#gifting" class="btn-gold" style="width: 100%; text-align: center;">Đặt Hàng Khắc Tên Miễn Phí</a>
+        </div>
+
+        <div class="engraving-preview">
+          <div class="mockup-box">
+            <div class="mockup-logo">DEAR JOLIE</div>
+            <div class="engraved-text-display" id="engraveDisplay">Dear Jolie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEASONAL GIFTING ENGINE -->
+  <section id="gifting" class="heritage">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Seasonal Gifting Engine</p>
+        <h2 class="section-title">Hộp Quà Mỹ Phẩm Cao Cấp</h2>
+      </div>
+
+      <div class="gifting-grid">
+        <!-- Set 1 -->
+        <div class="gift-card reveal">
+          <h4>"First Date"</h4>
+          <div class="price">950.000 ₫</div>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> 01 Son thỏi Velvet Matte</li>
+            <li><i class="fa-solid fa-check"></i> 01 Phấn phủ nén Mini Size</li>
+            <li><i class="fa-solid fa-check"></i> Hộp quà & Miễn phí khắc tên Laser</li>
+          </ul>
+          <a href="#" class="btn-gold" style="width: 100%;">Chọn Gift Set</a>
+        </div>
+
+        <!-- Set 2 (Featured) -->
+        <div class="gift-card featured reveal reveal-delay-1">
+          <span class="product-badge" style="margin-bottom: 1rem; display: inline-block;">Phổ biến nhất</span>
+          <h4>"Dear Her"</h4>
+          <div class="price">1.500.000 ₫</div>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> 01 Cushion Magfixing™</li>
+            <li><i class="fa-solid fa-check"></i> 01 Son thỏi Velvet Matte</li>
+            <li><i class="fa-solid fa-check"></i> Thiệp chúc mừng cá nhân hoá</li>
+            <li><i class="fa-solid fa-check"></i> Hộp quà Haute Couture + Khắc Laser</li>
+          </ul>
+          <a href="#" class="btn-gold" style="width: 100%;">Chọn Gift Set</a>
+        </div>
+
+        <!-- Set 3 -->
+        <div class="gift-card reveal reveal-delay-2">
+          <h4>"The Full Ritual"</h4>
+          <div class="price">2.200.000 ₫</div>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Full bộ 4 sản phẩm Founding Collection</li>
+            <li><i class="fa-solid fa-check"></i> Tag kim loại mạ vàng khắc Fiber Laser</li>
+            <li><i class="fa-solid fa-check"></i> Hộp quà cao cấp phiên bản giới hạn</li>
+          </ul>
+          <a href="#" class="btn-gold" style="width: 100%;">Chọn Gift Set</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">DEAR JOLIE</div>
+      <p style="font-size: 0.8rem; letter-spacing: 0.2em; color: var(--gold);">HAUTE COUTURE RITUAL MAKEUP</p>
+      
+      <ul class="footer-links">
+        <li><a href="#heritage">Di sản</a></li>
+        <li><a href="#products">Sản phẩm</a></li>
+        <li><a href="#engraving">Khắc laser</a></li>
+        <li><a href="#gifting">Gift Sets</a></li>
+      </ul>
+
+      <p class="copyright">© 2026 Dear Jolie by JoliPoli. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT ANIMATIONS & INTERACTION -->
+  <script>
+    // 1. Scroll Header Effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // 2. Intersection Observer cho Scroll Reveal Animations
+    const observerOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Live Laser Engraving Text Previewer
+    const engraveInput = document.getElementById('engraveInput');
+    const engraveDisplay = document.getElementById('engraveDisplay');
+
+    engraveInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      engraveDisplay.textContent = val ? val : "Dear Jolie";
+    });
+  </script>
+</body>
+</html>
